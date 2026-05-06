@@ -4,44 +4,26 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.harry.tugascashier.ui.theme.TugascashierTheme
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.harry.tugascashier.ui.screen.CashierScreen
+import com.harry.tugascashier.viewmodel.CashierViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
-            TugascashierTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+            val cashierViewModel: CashierViewModel = viewModel()
+            val uiState = cashierViewModel.uiState
+
+            CashierScreen(
+                uiState = uiState,
+                onAddProduct = cashierViewModel::addToCart,
+                onDecreaseItem = cashierViewModel::decreaseItem,
+                onCheckout = cashierViewModel::checkout,
+                onResetTransaction = cashierViewModel::resetTransaction
+            )
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    TugascashierTheme {
-        Greeting("Android")
     }
 }
